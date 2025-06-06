@@ -12,6 +12,7 @@
 #include <QSpinBox>
 #include <QMessageBox>
 #include <QTimer>
+#include <QFrame>
 #include <QtCharts/QChartView>
 #include <QtCharts/QLineSeries>
 #include <QtCharts/QValueAxis>

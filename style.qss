@@ -1,0 +1,136 @@
+/* 全局样式 */
+QWidget {
+    font-family: "Microsoft YaHei", "Segoe UI", sans-serif;
+    font-size: 12px;
+}
+
+QMainWindow {
+    background-color: #f0f2f5;
+}
+
+/* 标题样式 */
+QLabel[objectName="titleLabel"] {
+    font-size: 28px;
+    font-weight: bold;
+    color: #2c3e50;
+    padding: 10px;
+    border-bottom: 2px solid #3498db;
+    margin-bottom: 15px;
+}
+
+/* 按钮样式 */
+QPushButton {
+    background-color: #3498db;
+    color: white;
+    border: none;
+    border-radius: 5px;
+    padding: 10px 20px;
+    font-size: 14px;
+    font-weight: bold;
+}
+
+QPushButton:hover {
+    background-color: #2980b9;
+}
+
+QPushButton:pressed {
+    background-color: #1c6ea4;
+}
+
+/* 进度条样式 */
+QProgressBar {
+    border: 1px solid #bdc3c7;
+    border-radius: 5px;
+    text-align: center;
+    background-color: #ecf0f1;
+    height: 25px;
+}
+
+QProgressBar::chunk {
+    background-color: qlineargradient(x1:0, y1:0, x2:1, y2:0, stop:0 #2ecc71, stop:1 #27ae60);
+    border-radius: 4px;
+}
+
+/* 输入框样式 */
+QSpinBox {
+    border: 2px solid #bdc3c7;
+    border-radius: 4px;
+    padding: 5px;
+    background-color: white;
+    font-size: 14px;
+}
+
+QSpinBox:focus {
+    border-color: #3498db;
+}
+
+QSpinBox::up-button, QSpinBox::down-button {
+    width: 20px;
+    background-color: #ecf0f1;
+}
+
+QSpinBox::up-button:hover, QSpinBox::down-button:hover {
+    background-color: #bdc3c7;
+}
+
+/* 图表样式 */
+QChartView {
+    background-color: white;
+    border: 1px solid #bdc3c7;
+    border-radius: 5px;
+}
+
+/* 容器样式 */
+QWidget[objectName="stepContainer"] {
+    background-color: white;
+    border-radius: 10px;
+    border: 1px solid #dcdcdc;
+    margin: 15px;
+    padding: 15px;
+}
+
+/* 步骤指示器样式 */
+QFrame[objectName="stepIndicator"] {
+    background-color: #ecf0f1;
+    border-radius: 5px;
+    padding: 10px;
+}
+
+QLabel[objectName="stepNumber"] {
+    font-size: 16px;
+    font-weight: bold;
+    color: white;
+    background-color: #3498db;
+    border-radius: 15px;
+    min-width: 30px;
+    min-height: 30px;
+    max-width: 30px;
+    max-height: 30px;
+    qproperty-alignment: AlignCenter;
+}
+
+QLabel[objectName="stepActive"] {
+    background-color: #e74c3c;
+}
+
+/* 标签样式 */
+QLabel[objectName="inputLabel"] {
+    font-size: 14px;
+    font-weight: bold;
+    color: #34495e;
+}
+
+/* 警告对话框样式 */
+QMessageBox {
+    background-color: white;
+}
+
+QMessageBox QLabel {
+    font-size: 14px;
+    color: #34495e;
+}
+
+QMessageBox QPushButton {
+    min-width: 80px;
+    min-height: 30px;
+}
