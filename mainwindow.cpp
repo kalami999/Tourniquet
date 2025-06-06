@@ -299,12 +299,21 @@ QWidget *MainWindow::createStep3Widget()
     QLabel *inputLabel = new QLabel("当前压力值:");
     inputLabel->setObjectName("inputLabel");
     pressureInput3 = new QSpinBox();
-    pressureInput3->setRange(0, 1400);
+    pressureInput3->setRange(0, 1400);  // 确保只能输入正整数
     pressureInput3->setSingleStep(50);
     pressureInput3->setValue(0);
-    pressureInput3->setFixedWidth(120);
-    pressureInput3->setFixedHeight(35);
+    pressureInput3->setFixedWidth(150);  // 增加宽度
+    pressureInput3->setFixedHeight(45);  // 增加高度
     pressureInput3->setAlignment(Qt::AlignCenter);
+    pressureInput3->setButtonSymbols(QAbstractSpinBox::UpDownArrows);
+    pressureInput3->setStyleSheet("color: #000000; font-size: 18px; font-weight: bold;");  // 确保文字为黑色且更大
+    
+    // 添加前缀或后缀使单位更明确
+    pressureInput3->setSuffix(" mmHg");
+    
+    // 添加工具提示
+    pressureInput3->setToolTip("请输入当前压力值 (0-1400 mmHg)");
+    
     connect(pressureInput3, QOverload<int>::of(&QSpinBox::valueChanged), this, &MainWindow::handleStep3Input);
     
     inputLayout->addStretch();
@@ -418,12 +427,21 @@ QWidget *MainWindow::createStep4Widget()
     QLabel *inputLabel = new QLabel("当前压力值:");
     inputLabel->setObjectName("inputLabel");
     pressureInput4 = new QSpinBox();
-    pressureInput4->setRange(1400, 1900);
+    pressureInput4->setRange(1400, 1900);  // 确保只能输入正整数
     pressureInput4->setSingleStep(50);
     pressureInput4->setValue(1400);
-    pressureInput4->setFixedWidth(120);
-    pressureInput4->setFixedHeight(35);
+    pressureInput4->setFixedWidth(150);  // 增加宽度
+    pressureInput4->setFixedHeight(45);  // 增加高度
     pressureInput4->setAlignment(Qt::AlignCenter);
+    pressureInput4->setButtonSymbols(QAbstractSpinBox::UpDownArrows);
+    pressureInput4->setStyleSheet("color: #000000; font-size: 18px; font-weight: bold;");  // 确保文字为黑色且更大
+    
+    // 添加前缀或后缀使单位更明确
+    pressureInput4->setSuffix(" mmHg");
+    
+    // 添加工具提示
+    pressureInput4->setToolTip("请输入当前压力值 (1400-1900 mmHg)");
+    
     connect(pressureInput4, QOverload<int>::of(&QSpinBox::valueChanged), this, &MainWindow::handleStep4Input);
     
     inputLayout->addStretch();

@@ -53,24 +53,47 @@ QProgressBar::chunk {
 
 /* 输入框样式 */
 QSpinBox {
-    border: 2px solid #bdc3c7;
+    border: 2px solid #3498db;
     border-radius: 4px;
     padding: 5px;
     background-color: white;
-    font-size: 14px;
+    font-size: 16px;
+    font-weight: bold;
+    color: #000000;
+    min-height: 30px;
 }
 
 QSpinBox:focus {
-    border-color: #3498db;
+    border-color: #e74c3c;
+    border-width: 3px;
 }
 
 QSpinBox::up-button, QSpinBox::down-button {
-    width: 20px;
-    background-color: #ecf0f1;
+    width: 25px;
+    height: 15px;
+    background-color: #3498db;
+    color: white;
+    border-radius: 2px;
 }
 
 QSpinBox::up-button:hover, QSpinBox::down-button:hover {
-    background-color: #bdc3c7;
+    background-color: #2980b9;
+}
+
+QSpinBox::up-button:pressed, QSpinBox::down-button:pressed {
+    background-color: #1c6ea4;
+}
+
+QSpinBox::up-arrow {
+    image: url(:/images/up.png);
+    width: 10px;
+    height: 10px;
+}
+
+QSpinBox::down-arrow {
+    image: url(:/images/down.png);
+    width: 10px;
+    height: 10px;
 }
 
 /* 图表样式 */

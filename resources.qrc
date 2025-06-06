@@ -7,6 +7,8 @@
         <file>images/step5.png</file>
         <file>images/next.png</file>
         <file>images/warning.png</file>
+        <file>images/up.png</file>
+        <file>images/down.png</file>
         <file>style.qss</file>
     </qresource>
 </RCC>
