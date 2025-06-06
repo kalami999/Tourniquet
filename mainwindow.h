@@ -13,6 +13,8 @@
 #include <QMessageBox>
 #include <QTimer>
 #include <QFrame>
+#include <QSlider>
+#include <QAction>
 #include <QtCharts/QChartView>
 #include <QtCharts/QLineSeries>
 #include <QtCharts/QValueAxis>
@@ -34,6 +36,7 @@ private slots:
     void handleStep4Input(int value);
     void handleStep5Input(int value);
     void showAlert();
+    void toggleFullScreen(); // 新增：切换全屏模式
 
 private:
     // 主控件
