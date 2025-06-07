@@ -10,12 +10,12 @@ QMainWindow {
 
 /* 标题样式 */
 QLabel[objectName="titleLabel"] {
-    font-size: 32px; /* 增大字体 */
+    font-size: 24px; /* 调整标题字体大小 */
     font-weight: bold;
     color: #2c3e50;
-    padding: 15px; /* 增加内边距 */
+    padding: 10px; /* 减少内边距 */
     border-bottom: 2px solid #3498db;
-    margin-bottom: 15px;
+    margin-bottom: 10px;
 }
 
 /* 按钮样式 */
@@ -24,8 +24,8 @@ QPushButton {
     color: white;
     border: none;
     border-radius: 5px;
-    padding: 12px 24px; /* 增加内边距 */
-    font-size: 16px; /* 增大字体 */
+    padding: 10px 20px; /* 调整内边距 */
+    font-size: 14px; /* 调整字体大小 */
     font-weight: bold;
 }
 
@@ -39,20 +39,20 @@ QPushButton:pressed {
 
 /* 进度条样式 */
 QProgressBar {
-    border: 3px solid #bdc3c7;
-    border-radius: 10px;
+    border: 2px solid #bdc3c7;
+    border-radius: 8px;
     text-align: center;
     background-color: #ecf0f1;
-    height: 60px; /* 增大高度 */
-    font-size: 18px; /* 增大字体 */
+    height: 40px; /* 调整高度 */
+    font-size: 14px; /* 调整字体大小 */
     font-weight: bold;
     color: #34495e;
-    margin: 8px 0;
+    margin: 6px 0;
 }
 
 QProgressBar::chunk {
     background-color: qlineargradient(x1:0, y1:0, x2:1, y2:0, stop:0 #2ecc71, stop:1 #27ae60);
-    border-radius: 7px;
+    border-radius: 6px;
     margin: 2px;
 }
 
@@ -60,12 +60,13 @@ QProgressBar::chunk {
 QSpinBox {
     border: 2px solid #3498db;
     border-radius: 4px;
-    padding: 5px;
+    padding: 4px 8px; /* 增加内边距，让单位显示更完整 */
     background-color: white;
-    font-size: 18px; /* 增大字体 */
+    font-size: 14px;
     font-weight: bold;
     color: #000000;
-    min-height: 30px;
+    min-height: 25px;
+    min-width: 160px; /* 确保最小宽度足够显示单位 */
 }
 
 QSpinBox:focus {
@@ -74,8 +75,8 @@ QSpinBox:focus {
 }
 
 QSpinBox::up-button, QSpinBox::down-button {
-    width: 25px;
-    height: 15px;
+    width: 22px; /* 增大按钮宽度 */
+    height: 12px;
     background-color: #3498db;
     color: white;
     border-radius: 2px;
@@ -91,28 +92,28 @@ QSpinBox::up-button:pressed, QSpinBox::down-button:pressed {
 
 QSpinBox::up-arrow {
     image: url(:/images/up.png);
-    width: 10px;
-    height: 10px;
+    width: 8px;
+    height: 8px;
 }
 
 QSpinBox::down-arrow {
     image: url(:/images/down.png);
-    width: 10px;
-    height: 10px;
+    width: 8px;
+    height: 8px;
 }
 
 /* 滑块样式 */
 QSlider::groove:horizontal {
-    height: 10px;
+    height: 8px;
     background: #ecf0f1;
-    border-radius: 5px;
+    border-radius: 4px;
 }
 
 QSlider::handle:horizontal {
     background: #3498db;
-    border-radius: 10px;
-    width: 20px;
-    margin: -5px 0;
+    border-radius: 8px;
+    width: 16px;
+    margin: -4px 0;
 }
 
 QSlider::handle:horizontal:hover {
@@ -121,7 +122,7 @@ QSlider::handle:horizontal:hover {
 
 QSlider::sub-page:horizontal {
     background: qlineargradient(x1:0, y1:0, x2:1, y2:0, stop:0 #3498db, stop:1 #2980b9);
-    border-radius: 5px;
+    border-radius: 4px;
 }
 
 /* 图表样式 */
@@ -134,29 +135,29 @@ QChartView {
 /* 容器样式 */
 QWidget[objectName="stepContainer"] {
     background-color: white;
-    border-radius: 10px;
+    border-radius: 8px;
     border: 1px solid #dcdcdc;
-    margin: 20px; /* 增加外边距 */
-    padding: 20px; /* 增加内边距 */
+    margin: 10px; /* 减少外边距 */
+    padding: 15px; /* 减少内边距 */
 }
 
 /* 步骤指示器样式 */
 QFrame[objectName="stepIndicator"] {
     background-color: #ecf0f1;
-    border-radius: 5px;
-    padding: 15px; /* 增加内边距 */
+    border-radius: 4px;
+    padding: 10px; /* 减少内边距 */
 }
 
 QLabel[objectName="stepNumber"] {
-    font-size: 18px; /* 增大字体 */
+    font-size: 16px; /* 调整字体大小 */
     font-weight: bold;
     color: white;
     background-color: #3498db;
-    border-radius: 18px; /* 增加圆角 */
-    min-width: 36px; /* 增加尺寸 */
-    min-height: 36px;
-    max-width: 36px;
-    max-height: 36px;
+    border-radius: 15px; /* 调整圆角 */
+    min-width: 30px; /* 调整尺寸 */
+    min-height: 30px;
+    max-width: 30px;
+    max-height: 30px;
     qproperty-alignment: AlignCenter;
 }
 
@@ -166,14 +167,14 @@ QLabel[objectName="stepActive"] {
 
 /* 标签样式 */
 QLabel[objectName="inputLabel"] {
-    font-size: 16px; /* 增大字体 */
+    font-size: 14px; /* 调整字体大小 */
     font-weight: bold;
     color: #34495e;
 }
 
 /* 说明文本样式 */
 QLabel {
-    font-size: 14px; /* 全局增大字体 */
+    font-size: 12px; /* 调整字体大小 */
 }
 
 /* 警告对话框样式 */
@@ -182,11 +183,11 @@ QMessageBox {
 }
 
 QMessageBox QLabel {
-    font-size: 16px; /* 增大字体 */
+    font-size: 14px; /* 调整字体大小 */
     color: #34495e;
 }
 
 QMessageBox QPushButton {
-    min-width: 100px; /* 增加宽度 */
-    min-height: 40px; /* 增加高度 */
+    min-width: 80px; /* 调整宽度 */
+    min-height: 30px; /* 调整高度 */
 }

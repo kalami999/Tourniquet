@@ -9,15 +9,8 @@
 MainWindow::MainWindow(QWidget *parent)
     : QMainWindow(parent), initialValue(0), dataPointCounter(0)
 {
-    // 设置窗口标题和全屏显示
-    setWindowTitle("止血带操作引导程序");
-    showFullScreen(); // 改为全屏显示
-    
-    // 获取屏幕尺寸
-    QScreen *screen = QGuiApplication::primaryScreen();
-    QRect screenGeometry = screen->geometry();
-    int screenWidth = screenGeometry.width();
-    int screenHeight = screenGeometry.height();
+    // 设置窗口标题
+    setWindowTitle("止血带操作引导软件");
     
     // 加载样式表
     QFile styleFile(":/style.qss");
@@ -26,7 +19,7 @@ MainWindow::MainWindow(QWidget *parent)
         setStyleSheet(styleSheet);
         styleFile.close();
     }
-    
+
     // 创建堆叠窗口部件
     stackedWidget = new QStackedWidget(this);
     setCentralWidget(stackedWidget);
@@ -41,25 +34,27 @@ MainWindow::MainWindow(QWidget *parent)
     // 显示第一个页面
     stackedWidget->setCurrentIndex(0);
     
-    // 添加ESC键退出全屏的快捷键
-    QAction *exitFullScreenAction = new QAction(this);
-    exitFullScreenAction->setShortcut(Qt::Key_Escape);
-    connect(exitFullScreenAction, &QAction::triggered, this, &MainWindow::toggleFullScreen);
-    addAction(exitFullScreenAction);
+    // 添加ESC键切换窗口模式的快捷键
+    QAction *toggleWindowModeAction = new QAction(this);
+    toggleWindowModeAction->setShortcut(Qt::Key_Escape);
+    connect(toggleWindowModeAction, &QAction::triggered, this, &MainWindow::toggleFullScreen);
+    addAction(toggleWindowModeAction);
+    
+    // 设置窗口为最大化显示，而不是全屏
+    showMaximized();
 }
 
 MainWindow::~MainWindow()
 {
 }
 
-// 新增：切换全屏/窗口模式
+// 修改：切换全屏/最大化模式
 void MainWindow::toggleFullScreen()
 {
     if (isFullScreen()) {
-        showNormal();
-        resize(900, 700);
+        showMaximized(); // 从全屏切换到最大化
     } else {
-        showFullScreen();
+        showFullScreen(); // 从最大化切换到全屏
     }
 }
 
@@ -105,7 +100,7 @@ QWidget *MainWindow::createStep1Widget()
     titleLabel->setAlignment(Qt::AlignCenter);
     layout->addWidget(titleLabel);
     
-    // 图片容器（添加边框和阴影）- 优化图片占比
+    // 图片容器（添加边框和阴影）- 调整图片高度
     QFrame *imageFrame = new QFrame();
     imageFrame->setFrameShape(QFrame::StyledPanel);
     imageFrame->setStyleSheet("background-color: white; border-radius: 8px; border: 1px solid #dcdcdc; padding: 10px; box-shadow: 0 4px 8px rgba(0,0,0,0.1);");
@@ -113,8 +108,8 @@ QWidget *MainWindow::createStep1Widget()
     
     QLabel *imageLabel = new QLabel();
     QPixmap pixmap(":/images/step1.png");
-    // 获取当前屏幕尺寸的40%作为图片高度
-    int imgHeight = QGuiApplication::primaryScreen()->geometry().height() * 0.4;
+    // 获取当前窗口高度的30%作为图片高度
+    int imgHeight = height() * 0.3;
     imageLabel->setPixmap(pixmap.scaled(imgHeight * 1.5, imgHeight, Qt::KeepAspectRatio, Qt::SmoothTransformation));
     imageLabel->setAlignment(Qt::AlignCenter);
     imageLabel->setMinimumHeight(imgHeight);
@@ -188,7 +183,7 @@ QWidget *MainWindow::createStep2Widget()
     titleLabel->setAlignment(Qt::AlignCenter);
     layout->addWidget(titleLabel);
     
-    // 图片容器 - 优化图片占比
+    // 图片容器 - 调整图片高度
     QFrame *imageFrame = new QFrame();
     imageFrame->setFrameShape(QFrame::StyledPanel);
     imageFrame->setStyleSheet("background-color: white; border-radius: 8px; border: 1px solid #dcdcdc; padding: 10px; box-shadow: 0 4px 8px rgba(0,0,0,0.1);");
@@ -196,8 +191,8 @@ QWidget *MainWindow::createStep2Widget()
     
     QLabel *imageLabel = new QLabel();
     QPixmap pixmap(":/images/step2.png");
-    // 获取当前屏幕尺寸的40%作为图片高度
-    int imgHeight = QGuiApplication::primaryScreen()->geometry().height() * 0.4;
+    // 获取当前窗口高度的30%作为图片高度
+    int imgHeight = height() * 0.3;
     imageLabel->setPixmap(pixmap.scaled(imgHeight * 1.5, imgHeight, Qt::KeepAspectRatio, Qt::SmoothTransformation));
     imageLabel->setAlignment(Qt::AlignCenter);
     imageLabel->setMinimumHeight(imgHeight);
@@ -271,7 +266,7 @@ QWidget *MainWindow::createStep3Widget()
     titleLabel->setAlignment(Qt::AlignCenter);
     layout->addWidget(titleLabel);
     
-    // 图片容器 - 优化图片占比
+    // 图片容器 - 调整图片高度
     QFrame *imageFrame = new QFrame();
     imageFrame->setFrameShape(QFrame::StyledPanel);
     imageFrame->setStyleSheet("background-color: white; border-radius: 8px; border: 1px solid #dcdcdc; padding: 10px; box-shadow: 0 4px 8px rgba(0,0,0,0.1);");
@@ -279,8 +274,8 @@ QWidget *MainWindow::createStep3Widget()
     
     QLabel *imageLabel = new QLabel();
     QPixmap pixmap(":/images/step3.png");
-    // 获取当前屏幕尺寸的35%作为图片高度
-    int imgHeight = QGuiApplication::primaryScreen()->geometry().height() * 0.35;
+    // 获取当前窗口高度的30%作为图片高度
+    int imgHeight = height() * 0.3;
     imageLabel->setPixmap(pixmap.scaled(imgHeight * 1.5, imgHeight, Qt::KeepAspectRatio, Qt::SmoothTransformation));
     imageLabel->setAlignment(Qt::AlignCenter);
     imageLabel->setMinimumHeight(imgHeight);
@@ -307,7 +302,7 @@ QWidget *MainWindow::createStep3Widget()
     pressureInput3->setRange(0, 1000);
     pressureInput3->setSingleStep(50);
     pressureInput3->setValue(0);
-    pressureInput3->setFixedWidth(150);
+    pressureInput3->setFixedWidth(180); // 增加宽度从150到180
     pressureInput3->setFixedHeight(45);
     pressureInput3->setAlignment(Qt::AlignCenter);
     pressureInput3->setButtonSymbols(QAbstractSpinBox::UpDownArrows);
@@ -353,9 +348,9 @@ QWidget *MainWindow::createStep3Widget()
     progressBar3->setValue(0);
     progressBar3->setTextVisible(true);
     progressBar3->setFormat("%v / 1000 mmHg");
-    // 增大进度条尺寸
+    // 调整进度条高度
     progressBar3->setFixedWidth(600);
-    progressBar3->setFixedHeight(60);
+    progressBar3->setFixedHeight(40);
     
     progressLayout->addWidget(progressBar3);
     
@@ -420,7 +415,7 @@ QWidget *MainWindow::createStep4Widget()
     titleLabel->setAlignment(Qt::AlignCenter);
     layout->addWidget(titleLabel);
     
-    // 图片容器 - 优化图片占比
+    // 图片容器 - 调整图片高度
     QFrame *imageFrame = new QFrame();
     imageFrame->setFrameShape(QFrame::StyledPanel);
     imageFrame->setStyleSheet("background-color: white; border-radius: 8px; border: 1px solid #dcdcdc; padding: 10px; box-shadow: 0 4px 8px rgba(0,0,0,0.1);");
@@ -428,8 +423,8 @@ QWidget *MainWindow::createStep4Widget()
     
     QLabel *imageLabel = new QLabel();
     QPixmap pixmap(":/images/step4.png");
-    // 获取当前屏幕尺寸的35%作为图片高度
-    int imgHeight = QGuiApplication::primaryScreen()->geometry().height() * 0.35;
+    // 获取当前窗口高度的30%作为图片高度
+    int imgHeight = height() * 0.3;
     imageLabel->setPixmap(pixmap.scaled(imgHeight * 1.5, imgHeight, Qt::KeepAspectRatio, Qt::SmoothTransformation));
     imageLabel->setAlignment(Qt::AlignCenter);
     imageLabel->setMinimumHeight(imgHeight);
@@ -456,7 +451,7 @@ QWidget *MainWindow::createStep4Widget()
     pressureInput4->setRange(1000, 2000);
     pressureInput4->setSingleStep(50);
     pressureInput4->setValue(1000);
-    pressureInput4->setFixedWidth(150);
+    pressureInput4->setFixedWidth(180); // 增加宽度从150到180
     pressureInput4->setFixedHeight(45);
     pressureInput4->setAlignment(Qt::AlignCenter);
     pressureInput4->setButtonSymbols(QAbstractSpinBox::UpDownArrows);
@@ -502,9 +497,9 @@ QWidget *MainWindow::createStep4Widget()
     progressBar4->setValue(1000);
     progressBar4->setTextVisible(true);
     progressBar4->setFormat("%v / 2000 mmHg");
-    // 增大进度条尺寸
+    // 调整进度条高度
     progressBar4->setFixedWidth(600);
-    progressBar4->setFixedHeight(60);
+    progressBar4->setFixedHeight(40);
     
     progressLayout->addWidget(progressBar4);
     
@@ -572,7 +567,7 @@ QWidget *MainWindow::createStep5Widget()
     // 图片和控制面板水平布局 - 优化布局
     QHBoxLayout *contentLayout = new QHBoxLayout();
     
-    // 左侧图片 - 确保完整显示
+    // 左侧图片 - 调整图片高度
     QFrame *imageFrame = new QFrame();
     imageFrame->setFrameShape(QFrame::StyledPanel);
     imageFrame->setStyleSheet("background-color: white; border-radius: 8px; border: 1px solid #dcdcdc; padding: 10px; box-shadow: 0 4px 8px rgba(0,0,0,0.1);");
@@ -586,8 +581,8 @@ QWidget *MainWindow::createStep5Widget()
     int imgHeight = pixmap.height();
     double aspectRatio = (double)imgWidth / imgHeight;
     
-    // 设置图片高度为屏幕高度的35%，宽度相应调整以保持宽高比
-    int displayHeight = QGuiApplication::primaryScreen()->geometry().height() * 0.35;
+    // 设置图片高度为窗口高度的25%，宽度相应调整以保持宽高比
+    int displayHeight = height() * 0.25;
     int displayWidth = displayHeight * aspectRatio;
     
     // 设置图片并保持宽高比
@@ -619,7 +614,7 @@ QWidget *MainWindow::createStep5Widget()
     pressureInput5->setRange(0, 2000);
     pressureInput5->setSingleStep(50);
     pressureInput5->setValue(1900);
-    pressureInput5->setFixedWidth(150);
+    pressureInput5->setFixedWidth(180); // 增加宽度从150到180
     pressureInput5->setFixedHeight(45);
     pressureInput5->setAlignment(Qt::AlignCenter);
     pressureInput5->setButtonSymbols(QAbstractSpinBox::UpDownArrows);
@@ -710,8 +705,8 @@ QWidget *MainWindow::createStep5Widget()
     
     chartView = new QChartView(chart);
     chartView->setRenderHint(QPainter::Antialiasing);
-    // 适应全屏模式，增加图表高度
-    chartView->setMinimumHeight(QGuiApplication::primaryScreen()->geometry().height() * 0.35);
+    // 调整图表高度
+    chartView->setMinimumHeight(height() * 0.25);
     
     chartLayout->addWidget(chartView);
     layout->addWidget(chartFrame);
