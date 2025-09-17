@@ -1,193 +1,305 @@
-/* 全局样式 */
+/* Global styles for all QWidget based classes */
 QWidget {
+    /* Sets the default font family for the application. Uses Microsoft YaHei, Segoe UI, or a generic sans-serif font. */
     font-family: "Microsoft YaHei", "Segoe UI", sans-serif;
+    /* Sets the default font size. */
     font-size: 12px;
 }
 
+/* Styles for the QMainWindow */
 QMainWindow {
+    /* Sets the background color of the main window. */
     background-color: #f0f2f5;
 }
 
-/* 标题样式 */
+/* Styles for QLabel with objectName "titleLabel" */
 QLabel[objectName="titleLabel"] {
-    font-size: 24px; /* 调整标题字体大小 */
+    /* Adjusts the font size for title labels. */
+    font-size: 24px; /* 调整标题字体大小 (Original comment: Adjust title font size) */
+    /* Sets the font weight to bold for title labels. */
     font-weight: bold;
+    /* Sets the text color for title labels. */
     color: #2c3e50;
-    padding: 10px; /* 减少内边距 */
+    /* Adjusts the padding for title labels. */
+    padding: 10px; /* 减少内边距 (Original comment: Reduce padding) */
+    /* Adds a bottom border to title labels. */
     border-bottom: 2px solid #3498db;
+    /* Sets the bottom margin for title labels. */
     margin-bottom: 10px;
 }
 
-/* 按钮样式 */
+/* Styles for QPushButton */
 QPushButton {
+    /* Sets the background color for buttons. */
     background-color: #3498db;
+    /* Sets the text color for buttons. */
     color: white;
+    /* Removes the default border for buttons. */
     border: none;
+    /* Sets the border radius for rounded corners on buttons. */
     border-radius: 5px;
-    padding: 10px 20px; /* 调整内边距 */
-    font-size: 14px; /* 调整字体大小 */
+    /* Adjusts the padding inside buttons. */
+    padding: 10px 20px; /* 调整内边距 (Original comment: Adjust padding) */
+    /* Adjusts the font size for button text. */
+    font-size: 14px; /* 调整字体大小 (Original comment: Adjust font size) */
+    /* Sets the font weight to bold for button text. */
     font-weight: bold;
 }
 
+/* Styles for QPushButton when hovered */
 QPushButton:hover {
+    /* Changes the background color on hover for a visual feedback. */
     background-color: #2980b9;
 }
 
+/* Styles for QPushButton when pressed */
 QPushButton:pressed {
+    /* Changes the background color when pressed for a visual feedback. */
     background-color: #1c6ea4;
 }
 
-/* 进度条样式 */
+/* Styles for QProgressBar */
 QProgressBar {
+    /* Sets the border style for progress bars. */
     border: 2px solid #bdc3c7;
+    /* Sets the border radius for rounded corners on progress bars. */
     border-radius: 8px;
+    /* Aligns the text inside the progress bar to the center. */
     text-align: center;
+    /* Sets the background color of the progress bar trough. */
     background-color: #ecf0f1;
-    height: 40px; /* 调整高度 */
-    font-size: 14px; /* 调整字体大小 */
+    /* Adjusts the height of the progress bar. */
+    height: 40px; /* 调整高度 (Original comment: Adjust height) */
+    /* Adjusts the font size for text on the progress bar. */
+    font-size: 14px; /* 调整字体大小 (Original comment: Adjust font size) */
+    /* Sets the font weight to bold for text on the progress bar. */
     font-weight: bold;
+    /* Sets the text color for the progress bar. */
     color: #34495e;
+    /* Sets the top and bottom margin for the progress bar. */
     margin: 6px 0;
 }
 
+/* Styles for the progress bar's chunk (the filled part) */
 QProgressBar::chunk {
-    background-color: qlineargradient(x1:0, y1:0, x2:1, y2:0, stop:0 #2ecc71, stop:1 #27ae60);
+    /* Sets the background color of the chunk using a linear gradient. */
+    background: qlineargradient(x1:0, y1:0, x2:1, y2:0, stop:0 #2ecc71, stop:1 #27ae60);
+    /* Sets the border radius for the chunk. */
     border-radius: 6px;
+    /* Sets a small margin around the chunk. */
     margin: 2px;
 }
 
-/* 输入框样式 */
+/* Styles for QSpinBox */
 QSpinBox {
+    /* Sets the border style for spin boxes. */
     border: 2px solid #3498db;
+    /* Sets the border radius for rounded corners on spin boxes. */
     border-radius: 4px;
-    padding: 4px 8px; /* 增加内边距，让单位显示更完整 */
+    /* Adjusts padding to ensure unit text is fully visible. */
+    padding: 4px 8px; /* 增加内边距，让单位显示更完整 (Original comment: Increase padding to make unit display more complete) */
+    /* Sets the background color of spin boxes. */
     background-color: white;
+    /* Sets the font size for spin box text. */
     font-size: 14px;
+    /* Sets the font weight to bold for spin box text. */
     font-weight: bold;
+    /* Sets the text color for spin boxes. */
     color: #000000;
+    /* Sets the minimum height for spin boxes. */
     min-height: 25px;
-    min-width: 160px; /* 确保最小宽度足够显示单位 */
+    /* Ensures minimum width is enough to display units. */
+    min-width: 160px; /* 确保最小宽度足够显示单位 (Original comment: Ensure minimum width is sufficient to display units) */
 }
 
+/* Styles for QSpinBox when it has focus */
 QSpinBox:focus {
+    /* Changes the border color when the spin box has focus. */
     border-color: #e74c3c;
+    /* Increases the border width when the spin box has focus. */
     border-width: 3px;
 }
 
+/* Styles for the up and down buttons of QSpinBox */
 QSpinBox::up-button, QSpinBox::down-button {
-    width: 22px; /* 增大按钮宽度 */
+    /* Increases the width of the up/down buttons. */
+    width: 22px; /* 增大按钮宽度 (Original comment: Increase button width) */
+    /* Sets the height of the up/down buttons. */
     height: 12px;
+    /* Sets the background color of the up/down buttons. */
     background-color: #3498db;
+    /* Sets the text/icon color of the up/down buttons. */
     color: white;
+    /* Sets the border radius for the up/down buttons. */
     border-radius: 2px;
 }
 
+/* Styles for QSpinBox up/down buttons when hovered */
 QSpinBox::up-button:hover, QSpinBox::down-button:hover {
+    /* Changes the background color on hover. */
     background-color: #2980b9;
 }
 
+/* Styles for QSpinBox up/down buttons when pressed */
 QSpinBox::up-button:pressed, QSpinBox::down-button:pressed {
+    /* Changes the background color when pressed. */
     background-color: #1c6ea4;
 }
 
+/* Styles for the up arrow icon in QSpinBox */
 QSpinBox::up-arrow {
+    /* Sets the image for the up arrow. */
     image: url(:/images/up.png);
+    /* Sets the width of the up arrow image. */
     width: 8px;
+    /* Sets the height of the up arrow image. */
     height: 8px;
 }
 
+/* Styles for the down arrow icon in QSpinBox */
 QSpinBox::down-arrow {
+    /* Sets the image for the down arrow. */
     image: url(:/images/down.png);
+    /* Sets the width of the down arrow image. */
     width: 8px;
+    /* Sets the height of the down arrow image. */
     height: 8px;
 }
 
-/* 滑块样式 */
+/* Styles for the groove (track) of a horizontal QSlider */
 QSlider::groove:horizontal {
+    /* Sets the height of the groove. */
     height: 8px;
+    /* Sets the background color of the groove. */
     background: #ecf0f1;
+    /* Sets the border radius for the groove. */
     border-radius: 4px;
 }
 
+/* Styles for the handle of a horizontal QSlider */
 QSlider::handle:horizontal {
+    /* Sets the background color of the handle. */
     background: #3498db;
+    /* Sets the border radius for the handle, making it circular. */
     border-radius: 8px;
+    /* Sets the width of the handle. */
     width: 16px;
+    /* Adjusts the margin to center the handle vertically on the groove. */
     margin: -4px 0;
 }
 
+/* Styles for the QSlider handle when hovered */
 QSlider::handle:horizontal:hover {
+    /* Changes the background color of the handle on hover. */
     background: #2980b9;
 }
 
+/* Styles for the sub-page (filled part) of a horizontal QSlider */
 QSlider::sub-page:horizontal {
+    /* Sets the background color of the sub-page using a linear gradient. */
     background: qlineargradient(x1:0, y1:0, x2:1, y2:0, stop:0 #3498db, stop:1 #2980b9);
+    /* Sets the border radius for the sub-page. */
     border-radius: 4px;
 }
 
-/* 图表样式 */
+/* Styles for QChartView (used for displaying charts) */
 QChartView {
+    /* Sets the background color for the chart view area. */
     background-color: white;
+    /* Sets a border for the chart view area. */
     border: 1px solid #bdc3c7;
+    /* Sets the border radius for the chart view area. */
     border-radius: 5px;
 }
 
-/* 容器样式 */
+/* Styles for QWidget with objectName "stepContainer" */
 QWidget[objectName="stepContainer"] {
+    /* Sets the background color for step container widgets. */
     background-color: white;
+    /* Sets the border radius for step container widgets. */
     border-radius: 8px;
+    /* Sets a border for step container widgets. */
     border: 1px solid #dcdcdc;
-    margin: 10px; /* 减少外边距 */
-    padding: 15px; /* 减少内边距 */
+    /* Adjusts the margin around step container widgets. */
+    margin: 10px; /* 减少外边距 (Original comment: Reduce margin) */
+    /* Adjusts the padding inside step container widgets. */
+    padding: 15px; /* 减少内边距 (Original comment: Reduce padding) */
 }
 
-/* 步骤指示器样式 */
+/* Styles for QFrame with objectName "stepIndicator" */
 QFrame[objectName="stepIndicator"] {
+    /* Sets the background color for the step indicator frame. */
     background-color: #ecf0f1;
+    /* Sets the border radius for the step indicator frame. */
     border-radius: 4px;
-    padding: 10px; /* 减少内边距 */
+    /* Adjusts the padding inside the step indicator frame. */
+    padding: 10px; /* 减少内边距 (Original comment: Reduce padding) */
 }
 
+/* Styles for QLabel with objectName "stepNumber" */
 QLabel[objectName="stepNumber"] {
-    font-size: 16px; /* 调整字体大小 */
+    /* Adjusts the font size for step number labels. */
+    font-size: 16px; /* 调整字体大小 (Original comment: Adjust font size) */
+    /* Sets the font weight to bold for step number labels. */
     font-weight: bold;
+    /* Sets the text color for step number labels. */
     color: white;
+    /* Sets the background color for step number labels. */
     background-color: #3498db;
-    border-radius: 15px; /* 调整圆角 */
-    min-width: 30px; /* 调整尺寸 */
+    /* Adjusts the border radius to make step number labels circular. */
+    border-radius: 15px; /* 调整圆角 (Original comment: Adjust border radius) */
+    /* Adjusts the minimum width for step number labels. */
+    min-width: 30px; /* 调整尺寸 (Original comment: Adjust size) */
+    /* Adjusts the minimum height for step number labels. */
     min-height: 30px;
+    /* Adjusts the maximum width for step number labels. */
     max-width: 30px;
+    /* Adjusts the maximum height for step number labels. */
     max-height: 30px;
+    /* Aligns the text content of step number labels to the center. */
     qproperty-alignment: AlignCenter;
 }
 
+/* Styles for QLabel with objectName "stepActive" (applied to active step number) */
 QLabel[objectName="stepActive"] {
+    /* Changes the background color for the active step number label. */
     background-color: #e74c3c;
 }
 
-/* 标签样式 */
+/* Styles for QLabel with objectName "inputLabel" */
 QLabel[objectName="inputLabel"] {
-    font-size: 14px; /* 调整字体大小 */
+    /* Adjusts the font size for input labels. */
+    font-size: 14px; /* 调整字体大小 (Original comment: Adjust font size) */
+    /* Sets the font weight to bold for input labels. */
     font-weight: bold;
+    /* Sets the text color for input labels. */
     color: #34495e;
 }
 
-/* 说明文本样式 */
+/* General styles for QLabel (applies if not overridden by more specific selectors) */
 QLabel {
-    font-size: 12px; /* 调整字体大小 */
+    /* Adjusts the default font size for QLabels. */
+    font-size: 12px; /* 调整字体大小 (Original comment: Adjust font size) */
 }
 
-/* 警告对话框样式 */
+/* Styles for QMessageBox */
 QMessageBox {
+    /* Sets the background color for message boxes. */
     background-color: white;
 }
 
+/* Styles for QLabel within QMessageBox */
 QMessageBox QLabel {
-    font-size: 14px; /* 调整字体大小 */
+    /* Adjusts the font size for text within message boxes. */
+    font-size: 14px; /* 调整字体大小 (Original comment: Adjust font size) */
+    /* Sets the text color for text within message boxes. */
     color: #34495e;
 }
 
+/* Styles for QPushButton within QMessageBox */
 QMessageBox QPushButton {
-    min-width: 80px; /* 调整宽度 */
-    min-height: 30px; /* 调整高度 */
+    /* Adjusts the minimum width for buttons within message boxes. */
+    min-width: 80px; /* 调整宽度 (Original comment: Adjust width) */
+    /* Adjusts the minimum height for buttons within message boxes. */
+    min-height: 30px; /* 调整高度 (Original comment: Adjust height) */
 }

@@ -1,0 +1,408 @@
+<!-- Specifies the XML version and encoding -->
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Root element for a Qt UI file, version 4.0 -->
+<ui version="4.0">
+ <!-- Defines the class name for the UI form -->
+ <class>MainWindow</class>
+ <!-- Defines the main window widget -->
+ <widget class="QMainWindow" name="MainWindow">
+  <!-- Sets the initial geometry (position and size) of the main window -->
+  <property name="geometry">
+   <rect>
+    <!-- X-coordinate of the top-left corner -->
+    <x>0</x>
+    <!-- Y-coordinate of the top-left corner -->
+    <y>0</y>
+    <!-- Initial width of the window -->
+    <width>1024</width>
+    <!-- Initial height of the window -->
+    <height>768</height>
+   </rect>
+  </property>
+  <!-- Sets the title of the main window -->
+  <property name="windowTitle">
+   <string>止血带操作引导软件</string>
+  </property>
+  <!-- Defines the central widget of the main window -->
+  <widget class="QWidget" name="centralwidget">
+   <!-- Defines a vertical box layout for the central widget -->
+   <layout class="QVBoxLayout" name="verticalLayout">
+    <!-- An item within the vertical layout -->
+    <item>
+     <!-- Defines a QStackedWidget for managing multiple pages -->
+     <widget class="QStackedWidget" name="stackedWidget">
+      <!-- Sets the initially displayed page index -->
+      <property name="currentIndex">
+       <number>0</number>
+      </property>
+      <!-- Defines the first page (page_step1) of the QStackedWidget -->
+      <widget class="QWidget" name="page_step1">
+       <!-- Defines a vertical box layout for page_step1 -->
+       <layout class="QVBoxLayout" name="verticalLayout_2">
+        <!-- An item for the step indicator layout -->
+        <item>
+         <!-- Defines a horizontal box layout for the step indicator -->
+         <layout class="QHBoxLayout" name="stepIndicatorLayout_1">
+          <!-- A horizontal spacer to push content to the center/right -->
+          <item>
+           <spacer name="horizontalSpacer">
+            <property name="orientation">
+             <enum>Qt::Horizontal</enum>
+            </property>
+            <property name="sizeHint" stdset="0">
+             <size>
+              <width>40</width>
+              <height>20</height>
+             </size>
+            </property>
+           </spacer>
+          </item>
+          <!-- The frame containing the step indicators -->
+          <item>
+           <widget class="QFrame" name="stepIndicator_1">
+            <!-- Sets the object name for styling -->
+            <property name="objectName">
+             <string>stepIndicator</string>
+            </property>
+            <!-- Defines a horizontal layout within the step indicator frame -->
+            <layout class="QHBoxLayout" name="horizontalLayout">
+             <!-- Step 1 indicator label -->
+             <item>
+              <widget class="QLabel" name="stepNumber_1_1">
+               <!-- Sets object names for styling (active step) -->
+               <property name="objectName">
+                <string>stepNumber stepActive</string>
+               </property>
+               <!-- Text for step 1 -->
+               <property name="text">
+                <string>1</string>
+               </property>
+               <!-- Aligns text to center -->
+               <property name="alignment">
+                <set>Qt::AlignCenter</set>
+               </property>
+              </widget>
+             </item>
+             <!-- Connecting line between step 1 and 2 -->
+             <item>
+              <widget class="QFrame" name="line_1_1">
+               <property name="frameShape">
+                <enum>QFrame::HLine</enum>
+               </property>
+               <property name="frameShadow">
+                <enum>QFrame::Sunken</enum>
+               </property>
+               <property name="minimumSize">
+                <size>
+                 <width>50</width>
+                 <height>0</height>
+                </size>
+               </property>
+              </widget>
+             </item>
+             <!-- Step 2 indicator label -->
+             <item>
+              <widget class="QLabel" name="stepNumber_1_2">
+               <property name="objectName">
+                <string>stepNumber</string>
+               </property>
+               <property name="text">
+                <string>2</string>
+               </property>
+               <property name="alignment">
+                <set>Qt::AlignCenter</set>
+               </property>
+              </widget>
+             </item>
+             <!-- Connecting line between step 2 and 3 -->
+             <item>
+              <widget class="QFrame" name="line_1_2">
+               <property name="frameShape">
+                <enum>QFrame::HLine</enum>
+               </property>
+               <property name="frameShadow">
+                <enum>QFrame::Sunken</enum>
+               </property>
+               <property name="minimumSize">
+                <size>
+                 <width>50</width>
+                 <height>0</height>
+                </size>
+               </property>
+              </widget>
+             </item>
+             <!-- Step 3 indicator label -->
+             <item>
+              <widget class="QLabel" name="stepNumber_1_3">
+               <property name="objectName">
+                <string>stepNumber</string>
+               </property>
+               <property name="text">
+                <string>3</string>
+               </property>
+               <property name="alignment">
+                <set>Qt::AlignCenter</set>
+               </property>
+              </widget>
+             </item>
+             <!-- Connecting line between step 3 and 4 -->
+             <item>
+              <widget class="QFrame" name="line_1_3">
+               <property name="frameShape">
+                <enum>QFrame::HLine</enum>
+               </property>
+               <property name="frameShadow">
+                <enum>QFrame::Sunken</enum>
+               </property>
+               <property name="minimumSize">
+                <size>
+                 <width>50</width>
+                 <height>0</height>
+                </size>
+               </property>
+              </widget>
+             </item>
+             <!-- Step 4 indicator label -->
+             <item>
+              <widget class="QLabel" name="stepNumber_1_4">
+               <property name="objectName">
+                <string>stepNumber</string>
+               </property>
+               <property name="text">
+                <string>4</string>
+               </property>
+               <property name="alignment">
+                <set>Qt::AlignCenter</set>
+               </property>
+              </widget>
+             </item>
+             <!-- Connecting line between step 4 and 5 -->
+             <item>
+              <widget class="QFrame" name="line_1_4">
+               <property name="frameShape">
+                <enum>QFrame::HLine</enum>
+               </property>
+               <property name="frameShadow">
+                <enum>QFrame::Sunken</enum>
+               </property>
+               <property name="minimumSize">
+                <size>
+                 <width>50</width>
+                 <height>0</height>
+                </size>
+               </property>
+              </widget>
+             </item>
+             <!-- Step 5 indicator label -->
+             <item>
+              <widget class="QLabel" name="stepNumber_1_5">
+               <property name="objectName">
+                <string>stepNumber</string>
+               </property>
+               <property name="text">
+                <string>5</string>
+               </property>
+               <property name="alignment">
+                <set>Qt::AlignCenter</set>
+               </property>
+              </widget>
+             </item>
+            </layout> <!-- End of horizontalLayout for step indicators -->
+           </widget> <!-- End of stepIndicator_1 QFrame -->
+          </item>
+          <!-- Another horizontal spacer to push content to the center/left -->
+          <item>
+           <spacer name="horizontalSpacer_2">
+            <property name="orientation">
+             <enum>Qt::Horizontal</enum>
+            </property>
+            <property name="sizeHint" stdset="0">
+             <size>
+              <width>40</width>
+              <height>20</height>
+             </size>
+            </property>
+           </spacer>
+          </item>
+         </layout> <!-- End of stepIndicatorLayout_1 -->
+        </item>
+        <!-- Item for the title label of step 1 -->
+        <item>
+         <widget class="QLabel" name="titleLabel_1">
+          <!-- Sets the object name for styling -->
+          <property name="objectName">
+           <string>titleLabel</string>
+          </property>
+          <!-- Text for the title -->
+          <property name="text">
+           <string>展开止血带</string>
+          </property>
+          <!-- Aligns text to center -->
+          <property name="alignment">
+           <set>Qt::AlignCenter</set>
+          </property>
+         </widget>
+        </item>
+        <!-- Item for the image frame of step 1 -->
+        <item>
+         <widget class="QFrame" name="imageFrame_1">
+          <!-- Sets the frame shape -->
+          <property name="frameShape">
+           <enum>QFrame::StyledPanel</enum>
+          </property>
+          <!-- Sets the frame shadow -->
+          <property name="frameShadow">
+           <enum>QFrame::Raised</enum>
+          </property>
+          <!-- Applies inline stylesheet for the image frame -->
+          <property name="styleSheet">
+           <string>background-color: white; border-radius: 8px; border: 1px solid #dcdcdc; padding: 10px; box-shadow: 0 4px 8px rgba(0,0,0,0.1);</string>
+          </property>
+          <!-- Defines a vertical layout within the image frame -->
+          <layout class="QVBoxLayout" name="verticalLayout_3">
+           <!-- Item for the image label -->
+           <item>
+            <widget class="QLabel" name="imageLabel_1">
+             <!-- Text property for the image label (pixmap set in code) -->
+             <property name="text">
+              <string/>
+             </property>
+             <!-- Aligns image to center -->
+             <property name="alignment">
+              <set>Qt::AlignCenter</set>
+             </property>
+            </widget>
+           </item>
+          </layout> <!-- End of verticalLayout_3 for image -->
+         </widget> <!-- End of imageFrame_1 -->
+        </item>
+        <!-- Item for the description label of step 1 -->
+        <item>
+         <widget class="QLabel" name="descLabel_1">
+          <!-- Applies inline stylesheet for the description label -->
+          <property name="styleSheet">
+           <string>font-size: 14px; color: #7f8c8d; margin: 10px;</string>
+          </property>
+          <!-- Text for the description -->
+          <property name="text">
+           <string>请将止血带完全展开，确保没有扭曲或打结。</string>
+          </property>
+          <!-- Aligns text to center -->
+          <property name="alignment">
+           <set>Qt::AlignCenter</set>
+          </property>
+         </widget>
+        </item>
+        <!-- Item for the button layout of step 1 -->
+        <item>
+         <!-- Defines a horizontal layout for the button -->
+         <layout class="QHBoxLayout" name="btnLayout_1">
+          <!-- Horizontal spacer to center the button -->
+          <item>
+           <spacer name="horizontalSpacer_3">
+            <property name="orientation">
+             <enum>Qt::Horizontal</enum>
+            </property>
+            <property name="sizeHint" stdset="0">
+             <size>
+              <width>40</width>
+              <height>20</height>
+             </size>
+            </property>
+           </spacer>
+          </item>
+          <!-- The 'Complete' button for step 1 -->
+          <item>
+           <widget class="QPushButton" name="completeBtn1">
+            <!-- Sets the minimum size of the button -->
+            <property name="minimumSize">
+             <size>
+              <width>220</width>
+              <height>50</height>
+             </size>
+            </property>
+            <!-- Sets the maximum size of the button -->
+            <property name="maximumSize">
+             <size>
+              <width>220</width>
+              <height>50</height>
+             </size>
+            </property>
+            <!-- Text for the button -->
+            <property name="text">
+             <string>已完成，进入下一步</string>
+            </property>
+            <!-- Icon for the button, loaded from resources -->
+            <property name="icon">
+             <iconset resource="resources.qrc">
+              <normaloff>:/images/next.png</normaloff>:/images/next.png</iconset>
+            </property>
+            <!-- Size of the icon -->
+            <property name="iconSize">
+             <size>
+              <width>20</width>
+              <height>20</height>
+             </size>
+            </property>
+           </widget>
+          </item>
+          <!-- Horizontal spacer to center the button -->
+          <item>
+           <spacer name="horizontalSpacer_4">
+            <property name="orientation">
+             <enum>Qt::Horizontal</enum>
+            </property>
+            <property name="sizeHint" stdset="0">
+             <size>
+              <width>40</width>
+              <height>20</height>
+             </size>
+            </property>
+           </spacer>
+          </item>
+         </layout> <!-- End of btnLayout_1 -->
+        </item>
+        <!-- A vertical spacer at the bottom of the page -->
+        <item>
+         <spacer name="verticalSpacer">
+          <property name="orientation">
+           <enum>Qt::Vertical</enum>
+          </property>
+          <property name="sizeHint" stdset="0">
+           <size>
+            <width>20</width>
+            <height>40</height>
+           </size>
+          </property>
+         </spacer>
+        </item>
+       </layout> <!-- End of verticalLayout_2 for page_step1 -->
+      </widget> <!-- End of page_step1 -->
+      <!-- Placeholder for page_step2. Content will be dynamically created in code. -->
+      <widget class="QWidget" name="page_step2">
+       <!-- 步骤2页面内容会通过代码动态创建 (Original comment: Step 2 page content will be dynamically created by code) -->
+      </widget>
+      <!-- Placeholder for page_step3. Content will be dynamically created in code. -->
+      <widget class="QWidget" name="page_step3">
+       <!-- 步骤3页面内容会通过代码动态创建 (Original comment: Step 3 page content will be dynamically created by code) -->
+      </widget>
+      <!-- Placeholder for page_step4. Content will be dynamically created in code. -->
+      <widget class="QWidget" name="page_step4">
+       <!-- 步骤4页面内容会通过代码动态创建 (Original comment: Step 4 page content will be dynamically created by code) -->
+      </widget>
+      <!-- Placeholder for page_step5. Content will be dynamically created in code. -->
+      <widget class="QWidget" name="page_step5">
+       <!-- 步骤5页面内容会通过代码动态创建 (Original comment: Step 5 page content will be dynamically created by code) -->
+      </widget>
+     </widget> <!-- End of stackedWidget -->
+    </item>
+   </layout> <!-- End of verticalLayout for centralwidget -->
+  </widget> <!-- End of centralwidget -->
+ </widget> <!-- End of MainWindow QMainWindow -->
+ <!-- Includes resource files (like images, stylesheets) -->
+ <resources>
+  <include location="resources.qrc"/>
+ </resources>
+ <!-- Section for signal/slot connections (can be done in Qt Designer or code) -->
+ <connections/>
+</ui> <!-- End of UI file -->

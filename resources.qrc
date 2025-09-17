@@ -1,14 +1,26 @@
+<!-- Root element for Qt Resource Collection file -->
 <RCC>
+    <!-- Defines a resource prefix. Files under this prefix can be accessed using ":/filename" -->
     <qresource prefix="/">
+        <!-- Image file for step 1 -->
         <file>images/step1.png</file>
+        <!-- Image file for step 2 -->
         <file>images/step2.png</file>
+        <!-- Image file for step 3 -->
         <file>images/step3.png</file>
+        <!-- Image file for step 4 -->
         <file>images/step4.png</file>
+        <!-- Image file for step 5 -->
         <file>images/step5.png</file>
+        <!-- Image file for the 'next' icon -->
         <file>images/next.png</file>
+        <!-- Image file for the 'warning' icon -->
         <file>images/warning.png</file>
+        <!-- Image file for the 'up arrow' icon (e.g., for spinbox) -->
         <file>images/up.png</file>
+        <!-- Image file for the 'down arrow' icon (e.g., for spinbox) -->
         <file>images/down.png</file>
+        <!-- Stylesheet file for the application -->
         <file>style.qss</file>
     </qresource>
 </RCC>

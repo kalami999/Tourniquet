@@ -1,0 +1,29 @@
+{
+    "configurations": [
+        {
+            "name": "Win32",
+            "includePath": [
+                "${workspaceFolder}/**",
+                "D:/QT/5.15.0/mingw81_64/include",
+                "D:/QT/5.15.0/mingw81_64/include/QtCore",
+                "D:/QT/5.15.0/mingw81_64/include/QtGui",
+                "D:/QT/5.15.0/mingw81_64/include/QtWidgets",
+                "D:/QT/5.15.0/mingw81_64/include/QtCharts"
+            ],
+            "defines": [
+                "_DEBUG",
+                "UNICODE",
+                "_UNICODE",
+                "QT_CORE_LIB",
+                "QT_GUI_LIB",
+                "QT_WIDGETS_LIB",
+                "QT_CHARTS_LIB"
+            ],
+            "compilerPath": "D:/QT/Tools/mingw810_64/bin/g++.exe",
+            "cStandard": "c17",
+            "cppStandard": "c++17",
+            "intelliSenseMode": "gcc-x64"
+        }
+    ],
+    "version": 4
+}

@@ -1,35 +1,48 @@
-cmake_minimum_required(VERSION 3.31)
+# Specifies the minimum version of CMake required to build the project.
+cmake_minimum_required(VERSION 3.16)
+# Defines the project name.
 project(Tourniquet)
 
+# Sets the C++ standard to C++17.
 set(CMAKE_CXX_STANDARD 17)
+# Enables automatic moc generation for Qt.
 set(CMAKE_AUTOMOC ON)
+# Enables automatic rcc generation for Qt resource files.
 set(CMAKE_AUTORCC ON)
+# Enables automatic uic generation for Qt UI files.
 set(CMAKE_AUTOUIC ON)
 
+# Sets the prefix path for Qt installation, used to find Qt libraries and tools.
 set(CMAKE_PREFIX_PATH "D:/QT/5.15.0/mingw81_64")
 
+# Finds the Qt5 package and its required components.
 find_package(Qt5 COMPONENTS
-        Core
-        Gui
-        Widgets
-        Charts
-        REQUIRED)
+        Core    # Qt Core module.
+        Gui     # Qt Gui module.
+        Widgets # Qt Widgets module.
+        Charts  # Qt Charts module.
+        REQUIRED) # Specifies that these components are required.
 
+# Defines the set of source files for the project.
 set(PROJECT_SOURCES
-        main.cpp
-        mainwindow.h
-        mainwindow.cpp
-        resources.qrc
+        main.cpp          # Main application file.
+        mainwindow.h      # Header file for the main window.
+        mainwindow.cpp    # Source file for the main window.
+        mainwindow.ui     # UI file for the main window.
+        resources.qrc     # Qt resource file.
 )
 
+# Adds an executable target named Tourniquet using the defined source files.
 add_executable(Tourniquet ${PROJECT_SOURCES})
+# Links the Tourniquet executable with the required Qt5 libraries.
 target_link_libraries(Tourniquet
-        Qt5::Core
-        Qt5::Gui
-        Qt5::Widgets
-        Qt5::Charts
+        Qt5::Core     # Link against Qt5 Core library.
+        Qt5::Gui      # Link against Qt5 Gui library.
+        Qt5::Widgets  # Link against Qt5 Widgets library.
+        Qt5::Charts   # Link against Qt5 Charts library.
 )
 
+# Windows deployment
 if (WIN32 AND NOT DEFINED CMAKE_TOOLCHAIN_FILE)
     set(DEBUG_SUFFIX)
     if (MSVC AND CMAKE_BUILD_TYPE MATCHES "Debug")
@@ -51,7 +64,6 @@ if (WIN32 AND NOT DEFINED CMAKE_TOOLCHAIN_FILE)
                 "${QT_INSTALL_PATH}/plugins/platforms/qwindows${DEBUG_SUFFIX}.dll"
                 "$<TARGET_FILE_DIR:${PROJECT_NAME}>/plugins/platforms/")
     endif ()
-    # 修改这里，添加Charts和可能需要的其他库
     foreach (QT_LIB Core Gui Widgets Charts)
         add_custom_command(TARGET ${PROJECT_NAME} POST_BUILD
                 COMMAND ${CMAKE_COMMAND} -E copy
@@ -59,7 +71,6 @@ if (WIN32 AND NOT DEFINED CMAKE_TOOLCHAIN_FILE)
                 "$<TARGET_FILE_DIR:${PROJECT_NAME}>")
     endforeach (QT_LIB)
     
-    # 添加可能需要的额外依赖库
     foreach (QT_LIB Svg Xml)
         if (EXISTS "${QT_INSTALL_PATH}/bin/Qt5${QT_LIB}${DEBUG_SUFFIX}.dll")
             add_custom_command(TARGET ${PROJECT_NAME} POST_BUILD
@@ -69,7 +80,6 @@ if (WIN32 AND NOT DEFINED CMAKE_TOOLCHAIN_FILE)
         endif ()
     endforeach (QT_LIB)
     
-    # 可选：使用windeployqt工具（推荐使用这种方式，它会自动复制所有依赖项）
     if (EXISTS "${QT_INSTALL_PATH}/bin/windeployqt.exe")
         add_custom_command(TARGET ${PROJECT_NAME} POST_BUILD
                 COMMAND "${QT_INSTALL_PATH}/bin/windeployqt.exe"
